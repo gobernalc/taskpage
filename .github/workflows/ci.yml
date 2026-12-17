@@ -5,8 +5,20 @@ name: CI
 on:
     push:
         branches: [main]
+        paths-ignore:
+            - "**/*.md"
+            - "docs/**"
+            - "knowledge-base/**"
+            - "plans/**"
+            - ".roo/**"
     pull_request:
         branches: [main]
+        paths-ignore:
+            - "**/*.md"
+            - "docs/**"
+            - "knowledge-base/**"
+            - "plans/**"
+            - ".roo/**"
 
 # A new push to the same branch cancels the previous run to save minutes.
 concurrency:
@@ -20,6 +32,7 @@ jobs:
     backend:
         name: backend
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         defaults:
             run:
                 working-directory: backend
@@ -41,6 +54,7 @@ jobs:
     frontend:
         name: frontend
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         defaults:
             run:
                 working-directory: frontend
